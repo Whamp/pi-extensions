@@ -11,13 +11,11 @@ const packageJson = JSON.parse(
 
 const expectedPiManifest = {
   extensions: [
-    "./packages/pi-pstack/extensions/pstack/index.ts",
     "./packages/pi-inline-identifier/extensions/inline-identifier/index.ts",
     "./packages/pi-local-vllm-thinking-budget/extensions/local-vllm-thinking-budget/index.ts",
     "./packages/pi-todos/extensions/todos/index.ts",
     "./packages/pi-subscription-quota/extensions/subscription-quota/index.ts",
   ],
-  skills: ["./packages/pi-pstack/skills"],
 };
 
 // Pi provides these itself, so packages list them instead of installing them.
@@ -68,13 +66,6 @@ describe("package runtime dependencies", () => {
 });
 
 describe("root Pi package", () => {
-  it("keeps the shared-skill lifecycle hook on the Git install", () => {
-    assert.equal(
-      packageJson.scripts.postinstall,
-      "node packages/pi-pstack/scripts/install-shared-skills.mjs",
-    );
-  });
-
   it("uses distinct, descriptive extension labels in pi config", () => {
     const labels = packageJson.pi.extensions.map(
       (path) => `${basename(dirname(path))}/${basename(path)}`,
@@ -99,7 +90,7 @@ describe("root Pi package", () => {
     }
   });
 
-  it("advertises only the five default extensions and all pi-pstack resources", () => {
+  it("advertises only the four default extensions", () => {
     assert.deepEqual(packageJson.pi, expectedPiManifest);
   });
 
@@ -132,12 +123,7 @@ describe("root Pi package", () => {
   });
 
   it("points every advertised resource at an existing path", () => {
-    const advertisedPaths = [
-      ...packageJson.pi.extensions,
-      ...packageJson.pi.skills,
-    ];
-
-    for (const resourcePath of advertisedPaths) {
+    for (const resourcePath of packageJson.pi.extensions) {
       assert.equal(
         existsSync(join(repositoryRoot, resourcePath)),
         true,
