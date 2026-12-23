@@ -3,8 +3,8 @@ import { createServer } from "node:http";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 import { SessionManager } from "@earendil-works/pi-coding-agent";
+import { createJiti } from "jiti";
 
 const REPORT_TEXT = "Offline compatibility handoff complete.";
 const LOCAL_HOST = "127.0.0.1";
@@ -170,6 +170,7 @@ export async function createPi087CompatibilityHarness({
     const hostManifest = JSON.parse(readFileSync(hostManifestPath, "utf8"));
     assert.equal(hostManifest.version, "0.87.1");
 
+    const jiti = createJiti(import.meta.url);
     const [configModule, promptModule, selectorModule, storeModule, rpcModule, runnerModule] =
       await Promise.all(
         [
@@ -179,7 +180,7 @@ export async function createPi087CompatibilityHarness({
           "src/store.ts",
           "src/sidekick/rpc.ts",
           "src/sidekick/runner.ts",
-        ].map((path) => import(pathToFileURL(join(packageRoot, path)).href)),
+        ].map((path) => jiti.import(join(packageRoot, path))),
       );
 
     const parentId = "pi-087-offline-compatibility";
