@@ -44,7 +44,7 @@
     "tools/sidekick-browser/package-lock.json"
   ],
   "scripts": {
-    "test": "node --experimental-transform-types --test src/*.test.ts src/**/*.test.ts test/*.test.ts scripts/*.test.mjs tools/sidekick-browser/*.test.mjs",
+    "test": "node --import jiti/register --test src/*.test.ts src/**/*.test.ts test/*.test.ts scripts/*.test.mjs tools/sidekick-browser/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "typecheck:core": "tsc -p tsconfig.core.json",
     "lint": "oxlint --type-aware --deny-warnings --ignore-pattern '**/*.test.ts' index.ts scripts src test/*.ts",
