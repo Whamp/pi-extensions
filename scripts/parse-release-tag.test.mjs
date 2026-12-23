@@ -15,8 +15,8 @@ describe("parseReleaseTag", () => {
   });
 
   it("parses prerelease", () => {
-    assert.deepEqual(parseReleaseTag("@whamp/pi-pstack@0.3.2-rc.1"), {
-      packageName: "@whamp/pi-pstack",
+    assert.deepEqual(parseReleaseTag("@whamp/pi-todos@0.3.2-rc.1"), {
+      packageName: "@whamp/pi-todos",
       version: "0.3.2-rc.1",
     });
   });

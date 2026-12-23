@@ -12,7 +12,6 @@ packages/
   pi-inline-identifier/
   pi-jev-pruner/
   pi-local-vllm-thinking-budget/
-  pi-pstack/
   pi-quiet/
   pi-session-breakdown/
   pi-sidekick/
@@ -21,7 +20,7 @@ packages/
   pi-tokps/
 ```
 
-Each package declares its Pi entry point in `package.json`. The root manifest loads only the five extensions in the [default bundle](../README.md#default-bundle-and-retired-extensions). Retired and opt-in packages keep their child manifests and work on their own. Do not add them back to the root manifest without an explicit decision to change the defaults.
+Each package declares its Pi entry point in `package.json`. The root manifest loads only the four extensions in the [default bundle](../README.md#default-bundle-and-retired-extensions). Retired and opt-in packages keep their child manifests and work on their own. Do not add them back to the root manifest without an explicit decision to change the defaults.
 
 ## Local development
 

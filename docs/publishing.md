@@ -70,7 +70,7 @@ On push to `master`, `.github/workflows/release-pr.yml` does one of two things:
 
 ```text
 @whamp/pi-quiet@0.4.2
-@whamp/pi-pstack@0.7.0
+@whamp/pi-todos@0.1.0
 ```
 
 Do not also `gh workflow run publish.yml` after the tag push.

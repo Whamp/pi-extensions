@@ -12,7 +12,6 @@ body:
         - pi-answer
         - pi-files
         - pi-local-vllm-thinking-budget
-        - pi-pstack
         - pi-quiet
         - pi-session-breakdown
         - pi-todos

@@ -1,7 +1,7 @@
 {
   "name": "pi-extensions",
   "private": true,
-  "description": "Will Hampson's Pi coding agent extensions: pstack, quiet, and personal packages",
+  "description": "Will Hampson's Pi coding agent extensions",
   "packageManager": "pnpm@9.15.0",
   "pnpm": {
     "overrides": {
@@ -16,7 +16,6 @@
     "undici": "^8.12.2"
   },
   "scripts": {
-    "postinstall": "node packages/pi-pstack/scripts/install-shared-skills.mjs",
     "check": "node scripts/check-packages.mjs",
     "test": "pnpm -r run test && node --test scripts/*.test.mjs",
     "test:local": "node scripts/check-packages.mjs && echo \"Try: pi -e ./packages/<name>\"",
@@ -30,14 +29,10 @@
   },
   "pi": {
     "extensions": [
-      "./packages/pi-pstack/extensions/pstack/index.ts",
       "./packages/pi-inline-identifier/extensions/inline-identifier/index.ts",
       "./packages/pi-local-vllm-thinking-budget/extensions/local-vllm-thinking-budget/index.ts",
       "./packages/pi-todos/extensions/todos/index.ts",
       "./packages/pi-subscription-quota/extensions/subscription-quota/index.ts"
-    ],
-    "skills": [
-      "./packages/pi-pstack/skills"
     ]
   }
 }

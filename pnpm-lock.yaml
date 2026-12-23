@@ -86,12 +86,6 @@ importers:
 
   packages/pi-local-vllm-thinking-budget: {}
 
-  packages/pi-pstack:
-    devDependencies:
-      typebox:
-        specifier: 1.3.7
-        version: 1.3.7
-
   packages/pi-quiet: {}
 
   packages/pi-session-breakdown:
